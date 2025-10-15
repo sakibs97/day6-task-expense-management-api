@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Expense API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Food\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/categories",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["categories"]
+        }
+      }
+    },
+    {
+      "name": "List Categories",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/categories",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["categories"]
+        }
+      }
+    },
+    {
+      "name": "Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Lunch\",\n  \"amount\": 120,\n  \"categoryId\": \"<CATEGORY_ID>\",\n  \"date\": \"2025-10-15T12:00:00Z\",\n  \"note\": \"Lunch at cafe\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/expenses",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["expenses"]
+        }
+      }
+    },
+    {
+      "name": "List Expenses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/expenses?month=2025-10&limit=10&page=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["expenses"],
+          "query": [
+            { "key": "month", "value": "2025-10" },
+            { "key": "limit", "value": "10" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report Summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/reports/summary?month=2025-10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["reports", "summary"],
+          "query": [{ "key": "month", "value": "2025-10" }]
+        }
+      }
+    }
+  ]
+}
