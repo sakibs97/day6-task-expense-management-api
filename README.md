@@ -1,98 +1,289 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Expense Management API 💰
+A robust and scalable Expense Management System built with NestJS and MongoDB. This API helps users track their expenses, categorize spending, and generate financial reports.
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+# ✨ Features
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+- 📊 Expense Tracking: Add, view, and manage expenses with categories
 
-## Description
+- 🏷️ Category Management: Organize expenses with customizable categories
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- 📈 Financial Reports: Generate monthly summaries and category-wise analytics
 
-## Project setup
+- 🔍 Advanced Filtering: Filter expenses by date, category, and time periods
 
+- 🔄 Soft Delete: Safely archive data without permanent deletion
+
+- 📄 Pagination: Efficient data handling with paginated responses
+
+- ✅ Input Validation: Comprehensive request validation and error handling
+
+- 🎯 RESTful API: Clean and consistent API design
+
+# 🚀 Quick Start
+
+## Installation
+
+1. Clone the repository
 ```bash
-$ npm install
+git clone https://github.com/your-username/expense-management-api.git
+cd expense-management-api
+```
+2. Install dependencies
+```bash
+npm install
+```
+3. Environment Configuration
+Create a `.env` file in the root directory:
+```env
+MONGODB_URI=mongodb://localhost:27017/expense-management
+PORT=3000
+```
+4. Start the application
+```bash
+# Development mode
+npm run start:dev
+
+# Production build
+npm run build
+npm run start:prod
+```
+The API will be available at `http://localhost:3000/api`
+
+# 📚 API Documentation
+
+## Base URL
+```text
+http://localhost:3000/api
 ```
 
-## Compile and run the project
+## Categories Endpoints
 
-```bash
-# development
-$ npm run start
+Create Category
+```http
+POST /categories
+Content-Type: application/json
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+{
+  "name": "Food & Dining"
+}
+```
+Get All Categories
+```http
+GET /categories
 ```
 
-## Run tests
+## Expenses Endpoints
+Create Expense
+```http
+POST /expenses
+Content-Type: application/json
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+{
+  "title": "Lunch at Restaurant",
+  "amount": 25.50,
+  "categoryId": "507f1f77bcf86cd799439011",
+  "date": "2024-01-15",
+  "note": "Business lunch with client"
+}
+```
+Get Expenses with Filters
+```http
+GET /expenses?page=1&limit=10&month=1&year=2024&categoryId=507f1f77bcf86cd799439011
 ```
 
-## Deployment
+Query Parameters:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+- page (optional): Page number (default: 1)
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- limit (optional): Items per page (default: 10)
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+- month (optional): Filter by month (1-12)
+
+- year (optional): Filter by year
+
+- categoryId (optional): Filter by category ID
+
+## Reports Endpoints
+Get Monthly Summary
+```http
+GET /reports/summary?month=1&year=2024
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+# 🏗️ Project Structure
+```text
+src/
+├── main.ts                      # Application entry point
+├── app.module.ts               # Root module
+├── common/                     # Shared utilities
+│   ├── dto/
+│   │   └── pagination.dto.ts   # Pagination data transfer object
+│   └── interfaces/
+│       └── response-payload.interface.ts  # Standard response format
+├── category/                   # Category module
+│   ├── category.module.ts
+│   ├── category.controller.ts
+│   ├── category.service.ts
+│   ├── dto/
+│   │   └── create-category.dto.ts
+│   ├── interfaces/
+│   │   └── category.interface.ts
+│   └── schemas/
+│       └── category.schema.ts
+├── expense/                    # Expense module
+│   ├── expense.module.ts
+│   ├── expense.controller.ts
+│   ├── expense.service.ts
+│   ├── dto/
+│   │   ├── create-expense.dto.ts
+│   │   └── expense-filter.dto.ts
+│   ├── interfaces/
+│   │   └── expense.interface.ts
+│   └── schemas/
+│       └── expense.schema.ts
+└── reports/                    # Reports module
+    ├── reports.module.ts
+    ├── reports.controller.ts
+    ├── reports.service.ts
+    └── dto/
+        └── summary-filter.dto.ts
+```
 
-## Resources
+# 🎯 Response Format
 
-Check out a few resources that may come in handy when working with NestJS:
+All API responses follow a consistent format:
+Success Response
+```json
+{
+  "success": true,
+  "message": "Operation completed successfully",
+  "data": { ... },
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 100,
+    "totalPages": 10
+  }
+}
+```
+Error Response
+```json
+{
+  "success": false,
+  "message": "Error description",
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Database Schema
 
-## Support
+## Category Schema
+```typescript
+{
+  name: string;        // Category name (unique)
+  slug: string;        // URL-friendly slug (unique)
+  isDeleted: boolean;  // Soft delete flag
+  createdAt: Date;     // Creation timestamp
+  updatedAt: Date;     // Last update timestamp
+}
+```
+Expense Schema
+```typescript
+{
+  title: string;           // Expense description
+  amount: number;          // Expense amount
+  categoryId: ObjectId;    // Reference to category
+  date: Date;              // Expense date
+  note?: string;           // Optional notes
+  isDeleted: boolean;      // Soft delete flag
+  createdAt: Date;         // Creation timestamp
+  updatedAt: Date;         // Last update timestamp
+}
+```
+# 🛠️ Development
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Available Scripts
+```bash
+# Development with hot-reload
+npm run start:dev
 
-## Stay in touch
+# Production build
+npm run build
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Production start
+npm run start:prod
 
-## License
+# Lint code
+npm run lint
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+# Run tests
+npm test
+```
+## Code Style
+This project uses:
+
+- ESLint for code linting
+
+- Prettier for code formatting
+
+- TypeScript for type safety
+
+# 📊 Example Usage
+
+1. Setting Up Categories
+```bash
+# Create food category
+curl -X POST http://localhost:3000/api/categories \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Food & Dining"}'
+
+# Create transportation category  
+curl -X POST http://localhost:3000/api/categories \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Transportation"}'
+```
+2. Adding Expenses
+```bash
+# Add a food expense
+curl -X POST http://localhost:3000/api/expenses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Groceries",
+    "amount": 85.30,
+    "categoryId": "CATEGORY_ID_HERE",
+    "date": "2024-01-10",
+    "note": "Weekly grocery shopping"
+  }'
+```
+3. Generating Reports
+```bash
+# Get January 2024 summary
+curl "http://localhost:3000/api/reports/summary?month=1&year=2024"
+```
+# 🤝 Contributing
+
+We welcome contributions! Please follow these steps:
+
+1. Fork the repository
+
+2. Create a feature branch (git checkout -b feature/amazing-feature)
+
+3. Commit your changes (git commit -m 'Add some amazing feature')
+
+4. Push to the branch (git push origin feature/amazing-feature)
+
+4. Open a Pull Request
+
+# Development Guidelines
+- Write clear commit messages
+
+- Add tests for new features
+
+- Update documentation accordingly
+
+- Follow the existing code style
+
+
+## 👤 Author
+
+**[Sakib Hossain](https://github.com/sakibs97)**  
